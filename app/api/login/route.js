@@ -1,16 +1,19 @@
 import jwt from 'jsonwebtoken';
-import { serialize } from 'cookie'; 
+import { serialize } from 'cookie';
+import { getJwtSecret, isAdminLogin } from '@/lib/session';
 
-const GlobalEmail = process.env.NEXT_EMAIL.split(",");
-const GlobalPassword = process.env.NEXT_PASSWORD || "";
-const JWT_SECRET = process.env.NEXT_JWT_SECRET || 'secret'; 
 
 export const POST = async (req) => {
     try {
+        const JWT_SECRET = getJwtSecret();
+        if (!JWT_SECRET) {
+            throw new Error("NEXT_JWT_SECRET must be set to a private value.");
+        }
+
         const body = await req.json();
         const { email, password } = body;
 
-        if (GlobalEmail.includes(email) && password === GlobalPassword) {
+        if (isAdminLogin(email, password)) {
             const userId = email;
             const role = "admin";
 

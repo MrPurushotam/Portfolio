@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@phosphor-icons/react": "^2.1.10",
     "@tiptap/extension-bullet-list": "^3.0.7",
     "@tiptap/extension-font-family": "^3.0.7",
@@ -32,9 +33,11 @@
     "react-notion-x": "^7.2.5",
     "react-sortablejs": "^6.1.4",
     "sortablejs": "^1.15.6",
-    "stream": "^0.0.3"
+    "stream": "^0.0.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@types/node": "22.7.8",
     "@types/react": "18.3.11",
     "autoprefixer": "^10.0.1",
