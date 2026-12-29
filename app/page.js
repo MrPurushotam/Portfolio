@@ -1,17 +1,13 @@
 import { Body } from "@/components/Body";
 import { readData } from "@/utils/common";
 import { fetchGitHubContributions } from "@/lib/githubContributions";
+import { pageMetadata, profileJsonLd } from "@/lib/site";
 
-export const metadata = {
-  title: 'Home | Purushotam Jeswani',
-  description: 'Explore my portfolio showcasing full-stack development expertise in React, Next.js, Node.js, and AWS. See innovative projects and skills tailored for tech roles in India and the USA.',
-  openGraph: {
-    title: 'Purushotam Jeswani - Full-Stack Developer Portfolio',
-    description: 'Discover innovative projects and expertise in full-stack development, including React, Next.js, Docker, Prisma, and AWS. Connect with Purushotam Jeswani today!',
-    images: ['/favicon-96x96.png'],
-    type: 'website'
-  }
-};
+export const metadata = pageMetadata({
+  title: 'Purushotam Jeswani | Full-Stack Developer',
+  description: 'Purushotam Jeswani is a full-stack developer building web apps and backends with React, Next.js, NestJS, Go and PostgreSQL. See projects, experience and skills.',
+  path: '/',
+});
 
 const fetchStaticDataServerSide = async () => {
   try {
@@ -63,6 +59,13 @@ export default async function Home() {
   const data = await fetchStaticDataServerSide();
   const { projects, skills, profile, resumeDocId, githubHeatmapTheme, githubHeatmapData, experience } = data.props;
   return (
-    <Body projects={projects} skills={skills} profile={profile} resumeDocId={resumeDocId} githubHeatmapTheme={githubHeatmapTheme} githubHeatmapData={githubHeatmapData} experience={experience} />
+    <>
+      <script
+        type="application/ld+json"
+        // Escaping "<" stops content from closing the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd({ profile, skills, experience })).replace(/</g, '\\u003c') }}
+      />
+      <Body projects={projects} skills={skills} profile={profile} resumeDocId={resumeDocId} githubHeatmapTheme={githubHeatmapTheme} githubHeatmapData={githubHeatmapData} experience={experience} />
+    </>
   );
 }

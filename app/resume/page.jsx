@@ -1,16 +1,12 @@
 import ResumeIntegration from "@/components/resume"
 import { readData } from "@/utils/common";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Resume',
-  description: 'View the professional resume of Purushotam Jeswani, a full-stack developer specializing in React, Next.js, Node.js, Docker, AWS, Prisma, MongoDB, and PostgreSQL. Highlighting industry experience, technical skills, and innovative projects for opportunities in India and the USA.',
-  openGraph: {
-    title: 'Resume of Purushotam Jeswani - Full-Stack Developer',
-    description: 'Explore the professional journey, technical expertise, and notable projects of Purushotam Jeswani. Specializing in React, Node.js, Next.js, and AWS technologies.',
-    images: ['/favicon-96x96.png'],
-    type: 'website'
-  }
-};
+  description: 'Resume of Purushotam Jeswani, full-stack developer at CA Monk. View work experience, education, projects and technical skills.',
+  path: '/resume',
+});
 const fetchResumeDocIdServerSide = async () => {
   try {
     const data = await readData({
