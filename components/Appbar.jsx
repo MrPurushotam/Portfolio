@@ -69,7 +69,8 @@ const Appbar = () => {
 
   return (
     <nav
-      className={`primary-font w-full py-4 px-3 sticky z-50 transition-all duration-500 dark:border-b-2 dark:border-gray-900 ${backgroundColor} ${isHidden && !isCursorNearTop ? "-top-30" : "top-0"
+      ref={dropdownRef}
+      className={`primary-font w-full py-4 px-3 sticky z-50 transition-all duration-500 dark:border-b-2 dark:border-gray-900 ${backgroundColor} ${isHidden && !isCursorNearTop && !isDropdownOpen ? "-top-32" : "top-0"
         }`}
     >
       <div className={`layout-container flex justify-between items-center ${textColor} text-base sm:text-lg`}>
@@ -121,7 +122,7 @@ const Appbar = () => {
               className="relative flex items-center justify-center w-10 h-10 rounded-full text-xl transition-colors duration-300 focus:outline-none hover:bg-gray-200/60 dark:hover:bg-gray-700"
               aria-label="Open settings"
             >
-              <GearIcon size={22} className={`text-black dark:text-white`} />
+              <GearIcon size={22}  />
             </button>
           </div>
 
@@ -133,13 +134,15 @@ const Appbar = () => {
               className="relative flex items-center justify-center w-12 h-12 rounded-full text-2xl transition-colors duration-300 focus:outline-none hover:bg-gray-200/60 dark:hover:bg-gray-700"
               aria-label="Open settings"
             >
-              <GearIcon size={20} className={`text-black dark:text-white transition-all duration-300 rotate-90 scale-110`} />
+              <GearIcon size={20} className={`transition-all duration-300 rotate-90 scale-110`} />
             </button>
           </div>
 
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             aria-label="Toggle Menu"
+            aria-expanded={isDropdownOpen}
+            className="flex items-center justify-center w-11 h-11 -mr-2"
           >
             {isDropdownOpen ? (
               <XIcon size={22} />
@@ -151,7 +154,6 @@ const Appbar = () => {
       </div>
       {isDropdownOpen && (
         <div
-          ref={dropdownRef}
           className={`md:hidden bg-white/15 dark:bg-grey-900/95 ${textColor} border-t border-black/10 dark:border-white/10 rounded-md`}
         >
           <div className="w-full sm:w-10/12 md:w-4/5 mx-auto flex flex-col gap-2 py-3 text-xl">

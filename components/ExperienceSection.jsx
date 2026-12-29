@@ -117,7 +117,7 @@ const ExperienceSection = ({ experience }) => {
             viewport={{ once: true }}
             className="flex flex-col gap-4 p-6 md:p-8 w-full layout-container bg-gray-300/30 dark:bg-[#10151b]/50 ring-1 ring-gray-200 dark:ring-0 dark:border dark:border-[#ffffff1a] rounded-2xl shadow-lg backdrop-blur-sm mt-8"
         >
-            <h2 className="flex items-center justify-start md:justify-center text-[#f59e0b] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#fbbf24] dark:hover:text-[#ffd686] transition-colors duration-300">
+            <h2 className="flex items-center justify-start md:justify-center text-[#b45309] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#92400e] dark:hover:text-[#ffd686] transition-colors duration-300">
 
                 <BriefcaseIcon className="w-6 h-6 md:w-8 md:h-8 mr-2 pb-0.5" />
                 Experience
@@ -128,13 +128,13 @@ const ExperienceSection = ({ experience }) => {
                 <div className="absolute left-[17px] md:left-[49px] top-6 bottom-4 w-0.5 bg-gradient-to-b from-gray-400/40 to-gray-400/10 dark:from-[#ffd686]/40 dark:to-transparent"></div>
 
                 {groupedExperiences.map((group, index) => (
-                    <div key={index} className="relative flex items-start gap-5 group">
+                    <div key={index} className="relative flex items-start gap-3 sm:gap-5 group">
                         {/* Timeline Bullet */}
                         <div className="flex flex-col items-center pt-[14px] md:pt-[18px] relative z-10 w-fit">
                             <div className="w-5 h-5 rounded-full border-4 border-red-500 dark:border-[#10151b] bg-white dark:bg-[#ffd686] flex-shrink-0 shadow-[0_0_8px_rgba(0,0,0,0.2)] dark:shadow-[0_0_8px_rgba(255,255,255,0.5)]"></div>
                         </div>
 
-                        <div className="flex flex-col pb-6 w-full gap-4">
+                        <div className="flex flex-col pb-6 w-full min-w-0 gap-4">
                             {/* Company Banner (Logo + Name) */}
                             <div className="flex flex-row items-center gap-4">
                                 {group.static_file ? (
@@ -173,13 +173,13 @@ const ExperienceSection = ({ experience }) => {
                                                 )}
                                                 <span className="font-semibold text-lg text-gray-700 dark:text-gray-200">{roleExp.role}</span>
                                             </div>
-                                            <time className="text-sm text-gray-500 dark:text-gray-400 mt-1 sm:mt-0 font-medium pb-1 whitespace-nowrap sm:bg-gray-200/50 sm:dark:bg-white/10 sm:px-3 sm:py-1 rounded-full w-fit">
+                                            <time className="text-sm text-gray-600 dark:text-gray-400 mt-1 sm:mt-0 font-medium pb-1 whitespace-nowrap sm:bg-gray-200/50 sm:dark:bg-white/10 sm:px-3 sm:py-1 rounded-full w-fit">
                                                 {roleExp.duration}
                                             </time>
                                         </div>
 
                                         {roleExp.description && (
-                                            <div className={`mt-3 pl-2 sm:pl-[22px] text-base text-gray-800 dark:text-[#d2e3f8] prose prose-sm dark:prose-invert max-w-none text-justify`}>
+                                            <div className={`mt-3 sm:pl-[22px] text-base text-gray-800 dark:text-[#d2e3f8] prose prose-sm dark:prose-invert max-w-none md:text-justify`}>
                                                 <div dangerouslySetInnerHTML={{ __html: roleExp.description }} />
                                             </div>
                                         )}

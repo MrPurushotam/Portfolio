@@ -27,7 +27,10 @@ function computeStats(weeks) {
         }
     });
 
-    for (let i = allDays.length - 1; i >= 0; i--) {
+    // No contributions yet today doesn't end a streak; the day isn't over.
+    const last = allDays.length - 1;
+    const streakEnd = allDays[last]?.contributionCount === 0 ? last - 1 : last;
+    for (let i = streakEnd; i >= 0; i--) {
         if (allDays[i].contributionCount > 0) {
             currentStreak++;
         } else {
@@ -93,6 +96,15 @@ export default function GitHubHeatmap({ defaultTheme = "ocean", initialData = nu
         };
         fetchData();
     }, []);
+
+    // On narrow screens the year doesn't fit, so start at the most recent weeks.
+    useEffect(() => {
+        const container = containerRef.current;
+        if (!container) return;
+        const hidden = container.scrollWidth - container.clientWidth;
+        // A few spare pixels on desktop would only cut off the day labels.
+        if (hidden > 40) container.scrollLeft = hidden;
+    }, [data]);
 
     const handleCellHover = useCallback((e, day) => {
         const rect = e.target.getBoundingClientRect();
@@ -160,8 +172,8 @@ export default function GitHubHeatmap({ defaultTheme = "ocean", initialData = nu
             viewport={{ once: true }}
             className="flex flex-col gap-4 p-6 md:p-8 w-full layout-container bg-gray-300/30 dark:bg-[#10151b]/50 ring-1 ring-gray-200 dark:ring-0 dark:border dark:border-[#ffffff1a] rounded-2xl shadow-lg backdrop-blur-sm mt-8"
         >
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <h2 className="flex items-center gap-3 text-[#f59e0b] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#fbbf24] dark:hover:text-[#ffd686] transition-colors duration-300">
+            <div className="flex items-center justify-start md:justify-center">
+                <h2 className="flex items-center gap-3 text-[#b45309] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#92400e] dark:hover:text-[#ffd686] transition-colors duration-300">
                     <GithubLogoIcon size="1em" weight="fill" />
                     GitHub Activity
                 </h2>
@@ -198,7 +210,7 @@ export default function GitHubHeatmap({ defaultTheme = "ocean", initialData = nu
                             key={`month-${weekIndex}`}
                             x={labelOffset + weekIndex * step + 2}
                             y={10}
-                            className="fill-gray-500 dark:fill-gray-500"
+                            className="fill-gray-600 dark:fill-gray-400"
                             fontSize={10}
                             fontFamily="inherit"
                         >
@@ -212,7 +224,7 @@ export default function GitHubHeatmap({ defaultTheme = "ocean", initialData = nu
                                 key={`day-${i}`}
                                 x={0}
                                 y={20 + i * step + cellSize - 2}
-                                className="fill-gray-500 dark:fill-gray-500"
+                                className="fill-gray-600 dark:fill-gray-400"
                                 fontSize={10}
                                 fontFamily="inherit"
                             >
@@ -281,12 +293,12 @@ export default function GitHubHeatmap({ defaultTheme = "ocean", initialData = nu
                     href={`https://github.com/${data?.username || ""}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-gray-500 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                    className="py-1 text-xs text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
                 >
                     @{data?.username || "github"} on GitHub ↗
                 </a>
                 <div className="flex items-center gap-1">
-                    <span className="text-[10px] text-gray-500 dark:text-gray-500 mr-1">Less</span>
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400 mr-1">Less</span>
                     {["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"].map((level) => (
                         <div
                             key={level}
@@ -294,7 +306,7 @@ export default function GitHubHeatmap({ defaultTheme = "ocean", initialData = nu
                             style={{ backgroundColor: getThemeColor(level, theme, isDark) }}
                         />
                     ))}
-                    <span className="text-[10px] text-gray-500 dark:text-gray-500 ml-1">More</span>
+                    <span className="text-[10px] text-gray-600 dark:text-gray-400 ml-1">More</span>
                 </div>
             </div>
         </motion.div>

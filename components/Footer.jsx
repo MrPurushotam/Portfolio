@@ -146,7 +146,7 @@ const Footer = ({ resumeDocId }) => {
                         </div>
                     </div>
 
-                    <div className="pt-6 border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center w-full text-sm sm:text-base text-gray-500 gap-4">
+                    <div className="pt-6 border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center w-full text-sm sm:text-base text-gray-400 gap-4">
                         <p className="text-center md:text-left">&copy; {new Date().getFullYear()} Purushotam Jeswani. All rights reserved.</p>
 
                         <div className="flex items-center gap-2 px-4 py-2 text-gray-300">
