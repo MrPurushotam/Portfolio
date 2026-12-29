@@ -1,23 +1,9 @@
+import { SITE_URL } from '@/lib/site';
+
 export default function sitemap() {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://purushotamjeswani.in';
     return [
-        {
-            url: `${baseUrl}/`,
-            lastModified: new Date().toISOString(),
-            changefreq: 'daily',
-            priority: 1.0,
-        },
-        {
-            url: `${baseUrl}/resume`,
-            lastModified: new Date().toISOString(),
-            changefreq: 'weekly',
-            priority: 0.8,
-        },
-        {
-            url: `${baseUrl}/contact`,
-            lastModified: new Date().toISOString(),
-            changefreq: 'monthly',
-            priority: 0.5,
-        },
-    ]
+        { url: SITE_URL, priority: 1 },
+        { url: `${SITE_URL}/resume`, priority: 0.8 },
+        { url: `${SITE_URL}/contact`, priority: 0.5 },
+    ];
 }

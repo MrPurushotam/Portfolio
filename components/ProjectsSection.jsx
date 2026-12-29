@@ -1,6 +1,6 @@
 "use client";
 import Badge from "./Badge";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { GithubLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { DotsThreeOutlineVerticalIcon, ShareIcon } from "@phosphor-icons/react";
 import { useState } from "react";
@@ -46,95 +46,93 @@ const ProjectsSection = ({ project, state, index, isAutoOpen, isAutoMode, disabl
         </div>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden px-2 lg:px-4"
-          >
-            <div className="pt-6 pb-2">
-              {project.techstack && project.techstack.length > 0 && (
-                <>
-                  <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-3 text-lg">Technologies & Tools</h4>
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {JSON.parse(project.techstack)?.map((stack, index) => {
-                      const badgeTypes = ["one", "two", "three", "four"];
-                      return (
-                        <div key={stack}>
-                          <Badge text={stack} type={badgeTypes[index % 4]} />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
-
-              <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-4 text-lg">What I've done</h4>
-              <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 text-justify mb-8">
-                <RenderedContent html={project?.description} />
+      {/* Stays in the page while closed so search engines can read it; inert keeps it out of tab order. */}
+      <motion.div
+        initial={false}
+        animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        inert={!isOpen}
+        className="overflow-hidden px-2 lg:px-4"
+      >
+        <div className="pt-6 pb-2">
+          {project.techstack && project.techstack.length > 0 && (
+            <>
+              <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-3 text-lg">Technologies & Tools</h4>
+              <div className="flex flex-wrap gap-2 mb-8">
+                {JSON.parse(project.techstack)?.map((stack, index) => {
+                  const badgeTypes = ["one", "two", "three", "four"];
+                  return (
+                    <div key={stack}>
+                      <Badge text={stack} type={badgeTypes[index % 4]} />
+                    </div>
+                  );
+                })}
               </div>
+            </>
+          )}
 
-              {project?.static_file && (
-                <div className="mt-8 mx-auto rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-[#0a0a0a] max-w-3xl max-h-[500px] flex justify-center items-center shadow-inner">
-                  {project?.resourceType === "video" ? (
-                    <video
-                      src={project?.static_file}
-                      muted
-                      autoPlay
-                      loop
-                      className="w-full h-full object-contain"
-                    />
-                  ) : (
-                    <img
-                      src={project?.static_file}
-                      alt={project?.title || "Project Thumbnail"}
-                      className="w-full h-full object-contain"
-                    />
-                  )}
-                </div>
+          <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-4 text-lg">What I've done</h4>
+          <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 text-justify mb-8">
+            <RenderedContent html={project?.description} />
+          </div>
+
+          {project?.static_file && (
+            <div className="mt-8 mx-auto rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-[#0a0a0a] max-w-3xl max-h-[500px] flex justify-center items-center shadow-inner">
+              {project?.resourceType === "video" ? (
+                <video
+                  src={project?.static_file}
+                  muted
+                  autoPlay
+                  loop
+                  className="w-full h-full object-contain"
+                />
+              ) : (
+                <img
+                  src={project?.static_file}
+                  alt={project?.title || "Project Thumbnail"}
+                loading="lazy"
+                  className="w-full h-full object-contain"
+                />
               )}
-
-              <div className="flex items-center justify-center space-x-6 mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
-                {project?.githubLink && (
-                  <a
-                    href={project.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-1.5 text-base font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-                  >
-                    <GithubLogoIcon size={20} />
-                    <span>Github</span>
-                  </a>
-                )}
-                {project?.liveLink && (
-                  <a
-                    href={project.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-1.5 text-base font-medium text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors"
-                  >
-                    <ShareIcon size={20} />
-                    <span>Live</span>
-                  </a>
-                )}
-
-                {project?.brief && (
-                  <button
-                    onClick={() => state(project)}
-                    className="flex items-center space-x-1.5 text-sm font-medium hover:text-blue-500 transition-colors border border-gray-200 dark:border-gray-700 px-4 py-1.5 rounded-full dark:bg-gray-800/50"
-                  >
-                    <DotsThreeOutlineVerticalIcon size={18} />
-                    <span>Brief</span>
-                  </button>
-                )}
-              </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+
+          <div className="flex items-center justify-center space-x-6 mt-8 pt-6 border-t border-gray-100 dark:border-gray-800">
+            {project?.githubLink && (
+              <a
+                href={project.githubLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-1.5 text-base font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+              >
+                <GithubLogoIcon size={20} />
+                <span>Github</span>
+              </a>
+            )}
+            {project?.liveLink && (
+              <a
+                href={project.liveLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center space-x-1.5 text-base font-medium text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors"
+              >
+                <ShareIcon size={20} />
+                <span>Live</span>
+              </a>
+            )}
+
+            {project?.brief && (
+              <button
+                onClick={() => state(project)}
+                className="flex items-center space-x-1.5 text-sm font-medium hover:text-blue-500 transition-colors border border-gray-200 dark:border-gray-700 px-4 py-1.5 rounded-full dark:bg-gray-800/50"
+              >
+                <DotsThreeOutlineVerticalIcon size={18} />
+                <span>Brief</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </motion.div>
     </motion.div>
   );
 };

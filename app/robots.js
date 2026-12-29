@@ -1,12 +1,14 @@
+import { SITE_URL } from '@/lib/site';
+
 export default function robots() {
     return {
-        rules:[
+        rules: [
             {
-                userAgent:"*",
-                allow:["/","/resume","/contact"],
-                disallow:['/admin/*','/api/*','/login']
-            }
+                userAgent: '*',
+                allow: ['/', '/api/resume'],
+                disallow: ['/admin', '/api/', '/oauth/'],
+            },
         ],
-        sitemap:process.env.NEXT_PUBLIC_BASE_URL ? `${process.env.NEXT_PUBLIC_BASE_URL}/sitemap.xml`: 'https://purushotamjeswani.in/sitemap.xml'
-    }
+        sitemap: `${SITE_URL}/sitemap.xml`,
+    };
 }

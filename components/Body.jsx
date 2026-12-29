@@ -2,7 +2,7 @@
 import ProjectsSection from "./ProjectsSection";
 import SkillComponent from "./SkillComponent";
 import Socials from "./Socials";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import BriefProject from "./BriefProject";
 import Badge from "./Badge";
 import GitHubHeatmap from "./GitHubHeatmap";
@@ -14,9 +14,8 @@ import ExperienceSection from "./ExperienceSection";
 
 export function Body({ projects, skills, profile, resumeDocId, githubHeatmapTheme, githubHeatmapData, experience }) {
     const [isProjectBriefObject, setIsProjectBriefObject] = useState(false);
-    const langCount = useRef({});
-    const [uniqueLanguages, setUniqueLanguges] = useState([]);
-    const [filteredProjects, setFilteredProjects] = useState([]);
+    // Starts with every project so they are part of the server-rendered HTML.
+    const [filteredProjects, setFilteredProjects] = useState(projects);
     const [paticularLang, setPaticularLang] = useState("");
     const [isAutoMode, setIsAutoMode] = useState(true);
     const [autoModeIndex, setAutoModeIndex] = useState(0);
@@ -33,19 +32,15 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
         return groups;
     }, [skills]);
 
-    const initializeLanguages = () => {
-        const langMap = {};
-
+    const languageCounts = useMemo(() => {
+        const counts = {};
         projects?.forEach((project) => {
             JSON.parse(project.techstack).forEach((tech) => {
-                langMap[tech] = (langMap[tech] || 0) + 1;
+                counts[tech] = (counts[tech] || 0) + 1;
             });
         });
-
-        langCount.current = langMap;
-        setUniqueLanguges(Object.keys(langMap));
-        setFilteredProjects(projects);
-    };
+        return counts;
+    }, [projects]);
 
     const handleBadgeClick = (language) => {
         setPaticularLang(language)
@@ -76,7 +71,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
         return () => clearInterval(timer);
     }, [isAutoMode, filteredProjects]);
     useEffect(() => {
-        initializeLanguages();
+        setFilteredProjects(projects);
     }, [projects]);
 
     const mouseX = useMotionValue(0);
@@ -159,7 +154,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
 
                             <img
                                 src={profile || "pj_png.png"}
-                                alt="Pj profile"
+                                alt="Purushotam Jeswani"
                                 className="w-[70vw] max-w-xs h-auto rounded-[2rem] shadow-[0_0_40px_rgba(45,212,191,0.3)] dark:shadow-[0_0_40px_rgba(45,212,191,0.2)] object-cover ring-4 ring-white/10 relative z-10"
                             />
                         </motion.div>
@@ -207,9 +202,9 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                                         d="M 20 75 Q 160 60 285 75"
                                     />
                                 </svg>
-                                <span className="relative text-4xl font-semibold tracking-wide title-font text-[#0a100d] z-10 transition-transform duration-300 group-hover:scale-105 inline-block">
+                                <h1 className="m-0 relative text-4xl font-semibold tracking-wide title-font text-[#0a100d] z-10 transition-transform duration-300 group-hover:scale-105 inline-block">
                                     Purushotam Jeswani
-                                </span>
+                                </h1>
                             </div>
                             <span className="text-xl sm:text-2xl font-semibold md:text-2xl mt-4 text-[#FFF9E6] dark:text-[#E2E8F0] drop-shadow-md tracking-wide">
                                 Full-stack Developer & DevOps Engineer
@@ -274,7 +269,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
 
                             <img
                                 src={profile || "pj_png.png"}
-                                alt="Pj profile"
+                                alt="Purushotam Jeswani"
                                 className="w-full max-w-[400px] lg:max-w-[400px] rounded-[2rem] lg:rounded-[3rem] object-cover shadow-[0_0_50px_rgba(45,212,191,0.3)] dark:shadow-[0_0_50px_rgba(45,212,191,0.2)] ring-4 ring-white/10 relative z-10"
                             />
                         </motion.div>
@@ -374,9 +369,9 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                 <div className="layout-container p-5 space-y-10">
                     {Object.keys(groupedSkills).map((type) => (
                         <div key={type} className="flex justify-center flex-col gap-2">
-                            <h2 className="text-xl md:text-2xl font-semibold border-l-4 border-gray-900 dark:border-gray-200/80 pl-3 mb-4 text-gray-900 dark:text-[#fcd34d] master-font capitalize">
+                            <h3 className="text-xl md:text-2xl font-semibold border-l-4 border-gray-900 dark:border-gray-200/80 pl-3 mb-4 text-gray-900 dark:text-[#fcd34d] master-font capitalize">
                                 {type}
-                            </h2>
+                            </h3>
                             <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
                                 {groupedSkills[type].map((skill, i) => (
                                     <motion.div
@@ -399,7 +394,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
             <section id="projects" className="py-10">
                 <div className="w-full space-y-6">
                     <div className="relative flex flex-col justify-center items-center layout-container ">
-                        <motion.h1
+                        <motion.h2
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.5 }}
@@ -407,14 +402,14 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                             id="projects"
                         >
                             <span className="text-white">🚀</span> Projects
-                        </motion.h1>
+                        </motion.h2>
                         <div className=" w-2/3 mx-auto my-2 h-[3px] bg-black dark:bg-white bg-gradient-to-r from-transparent via-black to-transparent dark:from-white dark:via-red-500 dark:to-white"></div>
                         <div className="w-full sm:w-full min-h-16 mx-auto p-2 flex flex-wrap justify-center items-center gap-2">
                             <Badge text={"All"} type="outline" count={projects?.length} onClick={() => handleBadgeClick("")} className={`hover:scale-[1.05] ${(paticularLang === "") ? "bg-rose-500/90 text-white" : ""}`} />
                             {
-                                uniqueLanguages.map((tech, idx) => {
+                                Object.keys(languageCounts).map((tech, idx) => {
                                     return (
-                                        <Badge key={idx} text={tech} type="outline" count={langCount.current[tech]} onClick={() => handleBadgeClick(tech)} className={`${paticularLang === tech ? "bg-rose-500/90 text-white" : ""}`} />
+                                        <Badge key={idx} text={tech} type="outline" count={languageCounts[tech]} onClick={() => handleBadgeClick(tech)} className={`${paticularLang === tech ? "bg-rose-500/90 text-white" : ""}`} />
                                     )
                                 })
                             }
@@ -422,16 +417,18 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                     </div>
 
                     <div className="layout-container space-y-4 p-5">
-                        {(showAllProjects ? filteredProjects : filteredProjects?.slice(0, 5))?.map((project, index) => (
-                            <ProjectsSection
-                                key={project.id}
-                                project={project}
-                                state={setIsProjectBriefObject}
-                                index={index}
-                                isAutoOpen={autoModeIndex === index}
-                                isAutoMode={isAutoMode}
-                                disableAutoMode={() => setIsAutoMode(false)}
-                            />
+                        {/* Projects past the fifth are hidden, not left out, so search engines can read them. */}
+                        {filteredProjects?.map((project, index) => (
+                            <div key={project.id} className={!showAllProjects && index >= 5 ? "hidden" : undefined}>
+                                <ProjectsSection
+                                    project={project}
+                                    state={setIsProjectBriefObject}
+                                    index={index}
+                                    isAutoOpen={autoModeIndex === index}
+                                    isAutoMode={isAutoMode}
+                                    disableAutoMode={() => setIsAutoMode(false)}
+                                />
+                            </div>
                         ))}
 
                         {filteredProjects?.length > 5 && (!showAllProjects ? (

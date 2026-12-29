@@ -14,6 +14,7 @@ const ResumeIntegration = ({ resumeDocId }) => {
 
   return (
     <div className="w-full p-3 h-dvh flex items-center justify-center bg-gray-100 dark:bg-[#10151b]">
+      <h1 className="sr-only">Resume of Purushotam Jeswani</h1>
       {isLoading && (
         <div className="flex flex-col items-center justify-center min-h-screen bg-gray-50 dark:bg-[#10151b] ">
           <ResumeSkeleton className="w-full md:w-3/4 lg:w-1/2 mx-auto shadow-md rounded-md overflow-hidden bg-transparent" theme={theme} />
