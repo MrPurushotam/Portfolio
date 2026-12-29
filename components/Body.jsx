@@ -20,6 +20,8 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
     const [isAutoMode, setIsAutoMode] = useState(true);
     const [autoModeIndex, setAutoModeIndex] = useState(0);
     const [showAllProjects, setShowAllProjects] = useState(false);
+    // Someone reading a project should not have it close on them.
+    const [isReading, setIsReading] = useState(false);
     const groupedSkills = useMemo(() => {
         const groups = {};
         skills.forEach(skill => {
@@ -60,7 +62,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
     };
 
     useEffect(() => {
-        if (!isAutoMode || !filteredProjects || filteredProjects.length === 0) return;
+        if (!isAutoMode || isReading || !filteredProjects || filteredProjects.length === 0) return;
 
         const maxProjectsToAutoOpen = Math.min(filteredProjects.length, 5);
 
@@ -69,7 +71,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
         }, 5500);
 
         return () => clearInterval(timer);
-    }, [isAutoMode, filteredProjects]);
+    }, [isAutoMode, isReading, filteredProjects]);
     useEffect(() => {
         setFilteredProjects(projects);
     }, [projects]);
@@ -160,7 +162,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                         </motion.div>
                     </div>
 
-                    <div className="flex flex-col justify-center items-center md:items-start text-center md:text-left md:ml-2 lg:ml-28 xl:ml-36 relative z-10">
+                    <div className="flex flex-col justify-center items-center md:items-start text-center md:text-left md:ml-2 lg:ml-4 xl:ml-36 relative z-10">
                         <div className="flex flex-col justify-start md:justify-center">
                             <span className="text-lg md:text-xl italic text-gray-50 dark:text-gray-300 mb-1">Hi, I am</span>
                             <div className="relative inline-block w-fit mx-auto md:mx-0 group">
@@ -280,7 +282,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                 </div>
             </section>
 
-            <section id="about" className="w-full min-h-[85vh] h-fit mx-auto flex flex-col justify-center items-center p-8 dark:bg-[#10151b]">
+            <section id="about" className="w-full min-h-[85vh] h-fit mx-auto flex flex-col justify-center items-center px-3 py-8 sm:p-8 dark:bg-[#10151b]">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -288,7 +290,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                     viewport={{ once: true }}
                     className="flex flex-col gap-4 p-6 md:p-8 w-full layout-container bg-gray-300/30 dark:bg-[#10151b]/50 ring-1 ring-gray-200 dark:ring-0 dark:border dark:border-[#ffffff1a] rounded-2xl shadow-lg backdrop-blur-sm"
                 >
-                    <h2 className="flex items-center justify-start md:justify-center text-[#f59e0b] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#fbbf24] dark:hover:text-[#ffd686] transition-colors duration-300">
+                    <h2 className="flex items-center justify-start md:justify-center text-[#b45309] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#92400e] dark:hover:text-[#ffd686] transition-colors duration-300">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 md:h-8 mr-2 pb-0.5" viewBox="0 0 20 20" fill="currentColor">
                             <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                         </svg>
@@ -296,10 +298,10 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                     </h2>
                     <div className="w-12 h-[2px] bg-gray-400 dark:bg-gray-500 mx-auto rounded-full mb-2"></div>
 
-                    <p className="text-base md:text-lg text-justify text-gray-800 dark:text-[#d2e3f8] tracking-wide leading-relaxed">
-                        I thrive on building <b className="text-[#fcd34d] dark:text-[#fff4b7]">scalable</b>, high-impact solutions using <b className="text-[#fcd34d] dark:text-[#fff4b7]">React</b>, <b className="text-[#fcd34d] dark:text-[#fff4b7]">Next.js</b>, <b className="text-[#fcd34d] dark:text-[#fff4b7]">Node.js</b>, and <b className="text-[#fcd34d] dark:text-[#fff4b7]">AWS</b>. Creativity and experimentation drive my approach — I love pushing boundaries and crafting seamless experiences that go beyond just writing code.
+                    <p className="text-base md:text-lg md:text-justify text-gray-800 dark:text-[#d2e3f8] tracking-wide leading-relaxed">
+                        I thrive on building <b className="text-[#92400e] dark:text-[#fff4b7]">scalable</b>, high-impact solutions using <b className="text-[#92400e] dark:text-[#fff4b7]">React</b>, <b className="text-[#92400e] dark:text-[#fff4b7]">Next.js</b>, <b className="text-[#92400e] dark:text-[#fff4b7]">Node.js</b>, and <b className="text-[#92400e] dark:text-[#fff4b7]">AWS</b>. Creativity and experimentation drive my approach — I love pushing boundaries and crafting seamless experiences that go beyond just writing code.
                     </p>
-                    <p className="text-base md:text-lg text-justify text-gray-800 dark:text-[#d2e3f8] tracking-wide leading-relaxed mt-2">
+                    <p className="text-base md:text-lg md:text-justify text-gray-800 dark:text-[#d2e3f8] tracking-wide leading-relaxed mt-2">
                         Beyond tech, I'm deeply curious about geopolitics, enjoy reading, and love exploring new places (preferably on two wheels!). With a strategic mindset and a passion for innovation, I embrace challenges with enthusiasm and a growth-focused mindset. Let’s build something extraordinary together.
                     </p>
                 </motion.div>
@@ -311,7 +313,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                     viewport={{ once: true }}
                     className="flex flex-col gap-4 p-6 md:p-8 w-full layout-container bg-gray-300/30 dark:bg-[#10151b]/50 ring-1 ring-gray-200 dark:ring-0 dark:border dark:border-[#ffffff1a] rounded-2xl shadow-lg backdrop-blur-sm mt-8"
                 >
-                    <h2 className="flex items-center justify-start md:justify-center text-[#f59e0b] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#fbbf24] dark:hover:text-[#ffd686] transition-colors duration-300">
+                    <h2 className="flex items-center justify-start md:justify-center text-[#b45309] dark:text-[#fff4b7] text-2xl md:text-3xl capitalize font-[730] tracking-wide master-font hover:text-[#92400e] dark:hover:text-[#ffd686] transition-colors duration-300">
                         <StudentIcon className="w-6 h-6 md:w-8 md:h-8 mr-2 pb-0.5" />
                         Education
                     </h2>
@@ -326,8 +328,8 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                             </div>
                             <div className="flex flex-col pb-8">
                                 <h3 className="font-bold text-gray-800 dark:text-[#ffd686] text-lg md:text-xl">Lovely Professional University</h3>
-                                <span className="text-red-600 dark:text-gray-300 text-sm md:text-base font-semibold mb-1">B.Tech in Computer Science and Engineering</span>
-                                <time className="text-sm text-gray-600 dark:text-gray-500 mb-2">2022 - 2026 • Phagwara, Punjab</time>
+                                <span className="text-red-700 dark:text-gray-300 text-sm md:text-base font-semibold mb-1">B.Tech in Computer Science and Engineering</span>
+                                <time className="text-sm text-gray-600 dark:text-gray-400 mb-2">2022 - 2026 • Phagwara, Punjab</time>
                             </div>
                         </div>
 
@@ -337,8 +339,8 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                             </div>
                             <div className="flex flex-col">
                                 <h3 className="font-bold text-gray-800 dark:text-[#ffd686] text-lg md:text-xl">Lakshmipat Singhania Public School</h3>
-                                <span className="text-red-600 dark:text-gray-300 text-sm md:text-base font-semibold mb-1">High School</span>
-                                <time className="text-sm text-gray-600 dark:text-gray-500 mb-2">2019 - 2021 • Rayagada, Odisha</time>
+                                <span className="text-red-700 dark:text-gray-300 text-sm md:text-base font-semibold mb-1">High School</span>
+                                <time className="text-sm text-gray-600 dark:text-gray-400 mb-2">2019 - 2021 • Rayagada, Odisha</time>
                             </div>
                         </div>
                     </div>
@@ -372,7 +374,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                             <h3 className="text-xl md:text-2xl font-semibold border-l-4 border-gray-900 dark:border-gray-200/80 pl-3 mb-4 text-gray-900 dark:text-[#fcd34d] master-font capitalize">
                                 {type}
                             </h3>
-                            <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
                                 {groupedSkills[type].map((skill, i) => (
                                     <motion.div
                                         initial={{ opacity: 0, scale: 0.95 }}
@@ -380,7 +382,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                                         transition={{ delay: i * 0.05, duration: 0.4 }}
                                         viewport={{ once: true }}
                                         key={skill.id}
-                                        className="w-[45%] sm:w-[28%] md:w-[22%] lg:w-[16%] h-fit"
+                                        className="h-full min-w-0"
                                     >
                                         <SkillComponent tag={skill.name} link={skill.imagelink} type={skill.type} />
                                     </motion.div>
@@ -398,25 +400,30 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             transition={{ duration: 0.5 }}
-                            className="relative flex items-center gap-1 text-xl md:text-3xl master-font font-bold text-center tracking-wide text-red-500"
-                            id="projects"
+                            viewport={{ once: true }}
+                            className="relative flex items-center gap-1 text-xl md:text-3xl master-font font-bold text-center tracking-wide text-red-600 dark:text-red-500"
                         >
                             <span className="text-white">🚀</span> Projects
                         </motion.h2>
                         <div className=" w-2/3 mx-auto my-2 h-[3px] bg-black dark:bg-white bg-gradient-to-r from-transparent via-black to-transparent dark:from-white dark:via-red-500 dark:to-white"></div>
                         <div className="w-full sm:w-full min-h-16 mx-auto p-2 flex flex-wrap justify-center items-center gap-2">
-                            <Badge text={"All"} type="outline" count={projects?.length} onClick={() => handleBadgeClick("")} className={`hover:scale-[1.05] ${(paticularLang === "") ? "bg-rose-500/90 text-white" : ""}`} />
+                            <Badge text={"All"} type="outline" count={projects?.length} onClick={() => handleBadgeClick("")} active={paticularLang === ""} />
                             {
                                 Object.keys(languageCounts).map((tech, idx) => {
                                     return (
-                                        <Badge key={idx} text={tech} type="outline" count={languageCounts[tech]} onClick={() => handleBadgeClick(tech)} className={`${paticularLang === tech ? "bg-rose-500/90 text-white" : ""}`} />
+                                        <Badge key={idx} text={tech} type="outline" count={languageCounts[tech]} onClick={() => handleBadgeClick(tech)} active={paticularLang === tech} />
                                     )
                                 })
                             }
                         </div>
                     </div>
 
-                    <div className="layout-container space-y-4 p-5">
+                    <div
+                        className="layout-container space-y-4 py-5 sm:px-5"
+                        onPointerEnter={() => setIsReading(true)}
+                        onPointerLeave={(e) => e.pointerType === "mouse" && setIsReading(false)}
+                        onFocus={() => setIsReading(true)}
+                    >
                         {/* Projects past the fifth are hidden, not left out, so search engines can read them. */}
                         {filteredProjects?.map((project, index) => (
                             <div key={project.id} className={!showAllProjects && index >= 5 ? "hidden" : undefined}>
@@ -434,7 +441,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                         {filteredProjects?.length > 5 && (!showAllProjects ? (
                             <div className="flex items-center justify-center w-full mt-8 group cursor-pointer" onClick={() => setShowAllProjects(true)}>
                                 <div className="flex-1 h-[1px] bg-gray-300 dark:bg-gray-800 transition-colors group-hover:bg-blue-300 dark:group-hover:bg-blue-800"></div>
-                                <button className="flex items-center gap-2 px-6 py-2 text-gray-500 dark:text-gray-400 font-medium group-hover:text-blue-500 transition-colors tracking-wide">
+                                <button className="flex items-center gap-2 px-6 py-2 text-gray-600 dark:text-gray-400 font-medium group-hover:text-blue-500 transition-colors tracking-wide">
                                     Show more
                                     <CaretDoubleDownIcon className="mt-1 w-5 h-5" />
                                 </button>
@@ -443,7 +450,7 @@ export function Body({ projects, skills, profile, resumeDocId, githubHeatmapThem
                         ) : (
                             <div className="flex items-center justify-center w-full mt-8 group cursor-pointer" onClick={() => setShowAllProjects(false)}>
                                 <div className="flex-1 h-[1px] bg-gray-300 dark:bg-gray-800 transition-colors group-hover:bg-blue-300 dark:group-hover:bg-blue-800"></div>
-                                <button className="flex items-center gap-2 px-6 py-2 text-gray-500 dark:text-gray-400 font-medium group-hover:text-blue-500 transition-colors tracking-wide">
+                                <button className="flex items-center gap-2 px-6 py-2 text-gray-600 dark:text-gray-400 font-medium group-hover:text-blue-500 transition-colors tracking-wide">
                                     Show less
                                     <CaretDoubleDownIcon className="mt-1 w-5 h-5 rotate-180" />
                                 </button>

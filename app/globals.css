@@ -32,6 +32,28 @@
     font-family: var(--font-league-spartan), 'Times New Roman';
   }
 
+  /* Descriptions are saved as HTML; Tailwind's reset removes list and paragraph styles. */
+  .prose p + p,
+  .prose p + ul,
+  .prose p + ol,
+  .prose ul + p,
+  .prose ol + p,
+  .prose li + li {
+    @apply mt-2;
+  }
+
+  .prose ul {
+    @apply list-disc pl-5;
+  }
+
+  .prose ol {
+    @apply list-decimal pl-5;
+  }
+
+  .prose a {
+    @apply underline;
+  }
+
   .primary-font {
     font-family: var(--font-markazi), serif;
   }

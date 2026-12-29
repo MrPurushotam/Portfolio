@@ -6,6 +6,10 @@ import { DotsThreeOutlineVerticalIcon, ShareIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import RenderedContent from "./RenderedContent";
 
+// Uploads are often multi-megabyte PNGs; Cloudinary can serve a resized, modern format instead.
+const optimizedImage = (url) =>
+  url?.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d)/, "$1f_auto,q_auto,w_1536,c_limit/");
+
 const ProjectsSection = ({ project, state, index, isAutoOpen, isAutoMode, disableAutoMode }) => {
   const [manualOpen, setManualOpen] = useState(false);
 
@@ -34,13 +38,16 @@ const ProjectsSection = ({ project, state, index, isAutoOpen, isAutoMode, disabl
         <div className="flex flex-col min-w-0 w-full">
           <div className="flex items-start justify-between w-full gap-3 min-w-0">
             <h3 className="text-xl md:text-2xl font-bold text-gray-800 dark:text-[#ffd686] break-words flex-1 min-w-0">
-              {project?.title}
+              {/* The click bubbles up to the row, so keyboard users get the same toggle. */}
+              <button type="button" aria-expanded={isOpen} className="text-left">
+                {project?.title}
+              </button>
             </h3>
-            <svg xmlns="http://www.w3.org/2000/svg" className={`w-5 h-5 flex-shrink-0 mt-1 md:mt-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-blue-500" : "opacity-0 md:opacity-100 group-hover:opacity-100"} text-gray-400 dark:text-gray-500`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" className={`w-5 h-5 flex-shrink-0 mt-1 md:mt-0 transition-transform duration-300 ${isOpen ? "rotate-180" : ""} text-gray-500 dark:text-gray-400`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
             </svg>
           </div>
-          <p className="text-gray-500 dark:text-gray-400 text-sm md:text-base mt-1 truncate opacity-80 w-full pl-0.5">
+          <p className="text-gray-600 dark:text-gray-400 text-sm md:text-base mt-1 truncate w-full pl-0.5">
             {project?.techstack && JSON.parse(project.techstack).join(" • ")}
           </p>
         </div>
@@ -72,7 +79,7 @@ const ProjectsSection = ({ project, state, index, isAutoOpen, isAutoMode, disabl
           )}
 
           <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-4 text-lg">What I've done</h4>
-          <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 text-justify mb-8">
+          <div className="prose prose-sm md:prose-base dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 md:text-justify mb-8">
             <RenderedContent html={project?.description} />
           </div>
 
@@ -88,9 +95,9 @@ const ProjectsSection = ({ project, state, index, isAutoOpen, isAutoMode, disabl
                 />
               ) : (
                 <img
-                  src={project?.static_file}
+                  src={optimizedImage(project?.static_file)}
                   alt={project?.title || "Project Thumbnail"}
-                loading="lazy"
+                  loading="lazy"
                   className="w-full h-full object-contain"
                 />
               )}
